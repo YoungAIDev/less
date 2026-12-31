@@ -131,7 +131,7 @@ async function search(price, country, name) {
     if (!here.isConnected) return;
     if (!found.item) return ask(price, "We couldn't recognise a product. Take a sharper photo of one thing, close up, or type its name.", name);
     L.item = found.item;
-    const cards = offers => offers.map(o => ({ k: KINDS[o.kind][0], i: KINDS[o.kind][1], pid: 'up', n: o.title, st: o.shop, p: o.price, sp: price, img: o.image || photo, why: o.why, url: o.url, ref: o.ref,
+    const cards = offers => offers.map(o => ({ k: KINDS[o.kind][0], i: KINDS[o.kind][1], pid: 'up', n: o.title, st: o.shop, p: o.price, sp: price, img: o.image || photo, why: o.why, url: o.url, ref: o.ref, full: o.price + (o.shipping || 0),
       ship: o.shipping == null ? 'Check delivery in the shop' : o.shipping ? `+ ${m(o.shipping)} delivery` : 'Free delivery' }));
     const list = cards(found.offers);
     if (!list.length) return nothing(found.item, price, cards(found.best || []), found.checked);
@@ -141,8 +141,8 @@ async function search(price, country, name) {
   } catch (e) { if (here.isConnected) L.user ? ask(price, e.message, name) : (ask(price, '', name), signIn(() => search(price, country, name))) } finally { busy = false }
 }
 function nothing(item, price, best = [], checked = 0) {
-  V.innerHTML = `<div class="none"><h1 tabindex="-1">${best.length ? `${m(price)} is the best price we know.` : 'Nothing cheaper found.'}</h1><p class="lead">We searched for ${esc(item)}${checked ? ` and checked ${checked} offer${checked === 1 ? '' : 's'}` : ''}. ${best.length ? 'These are the cheapest ones we found, so check their size and delivery before you decide.' : "No offer below your price looks like yours. We don't see every shop, so the exact brand and model can still help."}</p>
-${best.length ? `<ul class="rows">${best.map((o, n) => `<li><div class="th">${safe(o.img) ? `<img src="${esc(o.img)}" alt="">` : ''}</div><div><b>${esc(o.n)}</b><small>${esc(o.st)}, ${o.ship}</small></div><div class="r"><strong>${m(o.p)}</strong><button data-best="${n}">Open shop</button></div></li>`).join('')}</ul>` : ''}
+  V.innerHTML = `<div class="none"><h1 tabindex="-1">${best.length ? `${m(price)} is the cheapest we found.` : 'Nothing cheaper found.'}</h1><p class="lead">${best.length ? 'Good price, you can buy it in the store. ' : ''}We searched for ${esc(item)}${checked ? ` and checked ${checked} offer${checked === 1 ? '' : 's'}` : ''}. ${best.length ? 'The same product costs more elsewhere:' : "No offer below your price looks like yours. We don't see every shop, so the exact brand and model can still help."}</p>
+${best.length ? `<ul class="rows">${best.map((o, n) => `<li><div class="th">${safe(o.img) ? `<img src="${esc(o.img)}" alt="">` : ''}</div><div><b>${esc(o.n)}</b><small>${esc(o.st)}, ${o.ship}</small></div><div class="r"><strong>${m(o.p)}</strong><small>${o.full > price ? `${m(o.full - price)} more` : 'Same price'}</small><button data-best="${n}">Open shop</button></div></li>`).join('')}</ul>` : ''}
 <button class="btn g" data-again>Fix the name or price</button><button class="btn o" data-new>Snap something else</button></div>`;
   V.querySelectorAll('[data-best]').forEach(b => b.onclick = () => L.buy(best[b.dataset.best], b, true));
   V.querySelector('[data-new]').onclick = () => L.route(); V.querySelector('[data-again]').onclick = () => ask(price, '', item);
