@@ -102,11 +102,12 @@ L.snap = async file => {
   try { photo = await shrink(file) } catch (e) { return toast(e.message) }
   ask();
 };
-function ask(price = '', problem = '') {
+function ask(price = '', problem = '', name = '') {
   scrollTo(0, 0);
   const home = store.get('less-country') || (navigator.language || '').split('-')[1], land = COUNTRIES[home] ? home : 'SK';
   V.innerHTML = `<div class="bar" style="max-width:none"><button data-back>New snap</button></div><h1 tabindex="-1">What do they want for it?</h1><div class="ask"><img src="${photo}" alt="Your photo"><form>
 ${problem ? `<p class="err" role="alert">${esc(problem)}</p>` : ''}<label>Price in the store, €<input name="price" inputmode="decimal" autocomplete="off" placeholder="129" value="${esc(price)}" required></label>
+<label>What is it? (optional)<input name="what" maxlength="80" autocomplete="off" placeholder="Brand and model" value="${esc(name)}"></label>
 <label>Deliver to<select name="land">${Object.entries(COUNTRIES).map(([k, n]) => `<option value="${k}"${k === land ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
 <button class="btn g">Find it for LESS</button><small>We send the photo to our server to recognise the product and don't keep it. Avoid faces in the picture.</small></form></div>`;
   V.querySelector('[data-back]').onclick = () => L.route();
@@ -114,31 +115,33 @@ ${problem ? `<p class="err" role="alert">${esc(problem)}</p>` : ''}<label>Price 
     e.preventDefault(); const f = e.target, value = Math.round(parseFloat(f.price.value.replace(/[\s€]/g, '').replace(',', '.')) * 100) / 100;
     if (!(value >= 1 && value < 1e5)) return toast('Enter a price of 1€ or more');
     store.set('less-country', f.land.value);
-    const go = () => search(value, f.land.value);
+    const go = () => search(value, f.land.value, f.what.value.trim());
     L.user ? go() : signIn(go);
   };
 }
 
-async function search(price, country) {
+async function search(price, country, name) {
   if (busy) return; busy = true;
   scrollTo(0, 0); L.say('Searching real shops');
   V.innerHTML = `<div class="flow"><div class="prog"></div><div class="stage"><div class="card up"><div class="field"><img src="${photo}" alt="Your photo" style="padding:0;object-fit:cover"></div></div><div class="scan"><span class="big">Finding it cheaper...</span><p>Searching real shops, up to a minute</p></div></div></div>`;
   const here = V.firstChild;
   try {
-    const found = await call('search', { photo: photo.split(',')[1], price, country });
+    const found = await call('search', { photo: photo.split(',')[1], price, country, ...(name && { name }) });
     L.user.left = Math.max(0, L.user.left - 1); L.get().snaps++; L.keep();
     if (!here.isConnected) return;
-    if (!found.item) return ask(price, "We couldn't recognise a product. Take a sharper photo of one thing, close up.");
+    if (!found.item) return ask(price, "We couldn't recognise a product. Take a sharper photo of one thing, close up, or type its name.", name);
     L.item = found.item;
     const list = found.offers.map(o => ({ k: KINDS[o.kind][0], i: KINDS[o.kind][1], pid: 'up', n: o.title, st: o.shop, p: o.price, sp: price, img: o.image || photo, why: o.why, url: o.url, ref: o.ref,
       ship: o.shipping == null ? 'Check delivery in the shop' : o.shipping ? `+ ${m(o.shipping)} delivery` : 'Free delivery' }));
     if (!list.length) return nothing(found.item, price);
     L.swipe('up', list, price);
-  } catch (e) { if (here.isConnected) L.user ? ask(price, e.message) : (ask(price), signIn(() => search(price, country))) } finally { busy = false }
+    const line = document.createElement('p'); line.className = 'seen'; line.innerHTML = `We searched for <b>${esc(found.item)}</b>. <button>Not it?</button>`;
+    line.querySelector('button').onclick = () => ask(price, '', found.item); V.append(line);
+  } catch (e) { if (here.isConnected) L.user ? ask(price, e.message, name) : (ask(price, '', name), signIn(() => search(price, country, name))) } finally { busy = false }
 }
 function nothing(item, price) {
-  V.innerHTML = `<div class="none"><h1 tabindex="-1">${m(price)} looks fair.</h1><p class="lead">We think this is: ${esc(item)}. We found nothing cheaper in the shops we can see today. That isn't every shop, so an expensive buy deserves one more look.</p><button class="btn g" data-new>Snap something else</button><button class="btn o" data-again>Change the photo or price</button></div>`;
-  V.querySelector('[data-new]').onclick = () => L.route(); V.querySelector('[data-again]').onclick = () => ask(price);
+  V.innerHTML = `<div class="none"><h1 tabindex="-1">${m(price)} looks fair.</h1><p class="lead">We think this is: ${esc(item)}. We found nothing cheaper that also looks like it in the shops we can see today. That isn't every shop, so an expensive buy deserves one more look.</p><button class="btn g" data-new>Snap something else</button><button class="btn o" data-again>Not it? Fix the name or price</button></div>`;
+  V.querySelector('[data-new]').onclick = () => L.route(); V.querySelector('[data-again]').onclick = () => ask(price, '', item);
 }
 
 /* buying happens in the shop */
