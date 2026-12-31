@@ -131,22 +131,26 @@ async function search(price, country, name) {
     if (!here.isConnected) return;
     if (!found.item) return ask(price, "We couldn't recognise a product. Take a sharper photo of one thing, close up, or type its name.", name);
     L.item = found.item;
-    const list = found.offers.map(o => ({ k: KINDS[o.kind][0], i: KINDS[o.kind][1], pid: 'up', n: o.title, st: o.shop, p: o.price, sp: price, img: o.image || photo, why: o.why, url: o.url, ref: o.ref,
+    const cards = offers => offers.map(o => ({ k: KINDS[o.kind][0], i: KINDS[o.kind][1], pid: 'up', n: o.title, st: o.shop, p: o.price, sp: price, img: o.image || photo, why: o.why, url: o.url, ref: o.ref,
       ship: o.shipping == null ? 'Check delivery in the shop' : o.shipping ? `+ ${m(o.shipping)} delivery` : 'Free delivery' }));
-    if (!list.length) return nothing(found.item, price);
+    const list = cards(found.offers);
+    if (!list.length) return nothing(found.item, price, cards(found.best || []), found.checked);
     L.swipe('up', list, price);
     const line = document.createElement('p'); line.className = 'seen'; line.innerHTML = `We searched for <b>${esc(found.item)}</b>. <button>Not it?</button>`;
     line.querySelector('button').onclick = () => ask(price, '', found.item); V.append(line);
   } catch (e) { if (here.isConnected) L.user ? ask(price, e.message, name) : (ask(price, '', name), signIn(() => search(price, country, name))) } finally { busy = false }
 }
-function nothing(item, price) {
-  V.innerHTML = `<div class="none"><h1 tabindex="-1">${m(price)} looks fair.</h1><p class="lead">We think this is: ${esc(item)}. We found nothing cheaper that also looks like it in the shops we can see today. That isn't every shop, so an expensive buy deserves one more look.</p><button class="btn g" data-new>Snap something else</button><button class="btn o" data-again>Not it? Fix the name or price</button></div>`;
+function nothing(item, price, best = [], checked = 0) {
+  V.innerHTML = `<div class="none"><h1 tabindex="-1">${best.length ? `${m(price)} is the best price we know.` : 'Nothing cheaper found.'}</h1><p class="lead">We searched for ${esc(item)}${checked ? ` and checked ${checked} offer${checked === 1 ? '' : 's'}` : ''}. ${best.length ? 'These are the cheapest ones we found, so check their size and delivery before you decide.' : "No offer below your price looks like yours. We don't see every shop, so the exact brand and model can still help."}</p>
+${best.length ? `<ul class="rows">${best.map((o, n) => `<li><div class="th">${safe(o.img) ? `<img src="${esc(o.img)}" alt="">` : ''}</div><div><b>${esc(o.n)}</b><small>${esc(o.st)}, ${o.ship}</small></div><div class="r"><strong>${m(o.p)}</strong><button data-best="${n}">Open shop</button></div></li>`).join('')}</ul>` : ''}
+<button class="btn g" data-again>Fix the name or price</button><button class="btn o" data-new>Snap something else</button></div>`;
+  V.querySelectorAll('[data-best]').forEach(b => b.onclick = () => L.buy(best[b.dataset.best], b, true));
   V.querySelector('[data-new]').onclick = () => L.route(); V.querySelector('[data-again]').onclick = () => ask(price, '', item);
 }
 
 /* buying happens in the shop */
 const safe = url => { try { return new URL(url).protocol === 'https:' ? url : null } catch { return null } };
-L.buy = async (w, b) => {
+L.buy = async (w, b, look) => {
   if (b.dataset.shop) {
     if (b.dataset.done) return; b.dataset.done = 1;
     const S = L.get(); S.buys.unshift({ k: 'up', i: 0, n: w.n, st: w.st, p: w.p, sp: w.sp, img: safe(w.img), url: w.url }); L.keep();
@@ -162,7 +166,7 @@ L.buy = async (w, b) => {
   const url = safe(w.url);
   if (!url) { tab?.close(); b.textContent = text; return toast('This shop could not be opened. Try another card.') }
   if (tab) tab.location.replace(url); else location.assign(url);
-  b.dataset.shop = 1; b.textContent = 'I bought it, count it';
+  if (look) b.textContent = text; else { b.dataset.shop = 1; b.textContent = 'I bought it, count it' }
   toast(exact ? `Check the final price at ${w.st}` : `Google shows the product. Pick ${w.st} there.`);
 };
 
