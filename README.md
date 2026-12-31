@@ -2,8 +2,10 @@
 
 Never pay the first price you see. Snap it, swipe cheaper, better and prettier options, buy the winner.
 
-This is the website of LESS with a clickable demo. It is a prototype: products, stores, prices and savings are sample data, and nothing can be bought here.
+This is the website of LESS: https://less-pi-swart.vercel.app
 
-Website: https://youngaidev.github.io/less/
+- Your own photo starts a real search. Buy opens the shop where the offer was found.
+- You sign in with a passkey: Face ID, a fingerprint or your device PIN. No e-mail, no password.
+- The sample products and sale tags on the page use made-up prices.
 
-Open `index.html` in a browser, there is nothing to install. The look is in `style.css`, the demo in `app.js`.
+`index.html` is the page, `style.css` and `real.css` the look, `real.js` the accounts and the search. The search itself runs on a separate server.
