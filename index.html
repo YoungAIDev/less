@@ -9,8 +9,7 @@
 <meta property="og:description" content="Snap it. Swipe cheaper, better, prettier options. Buy the winner.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -26,7 +25,6 @@
 <header class="top"><div class="wrap"><a class="logo" href="#home" aria-label="LESS, home"><i>L</i><i>E</i><i>S</i><i>S</i></a>
 <nav id="nav-l" style="display:contents"><a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="btn" href="#snap">Snap a product</a></nav>
 <nav id="nav-a" style="display:contents" aria-label="App" hidden></nav></div></header>
-
 <style>
 /* flow: shared by hero demo and app */
 .flow{width:100%;max-width:400px;margin-inline:auto;position:relative}
@@ -72,7 +70,6 @@
 @keyframes fall{to{transform:translate(var(--x),620px) rotate(var(--r));opacity:.9}}
 .under{display:grid;place-items:center;height:104px}.under button{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:0 14px}
 </style>
-
 <main id="landing">
 <style>
 .hero{padding-top:clamp(18px,3vw,44px);padding-bottom:clamp(28px,4vw,56px)}
@@ -89,9 +86,7 @@
 <p class="sub">See something you want? Don't buy it. Snap it. Swipe cheaper, better, prettier options. Buy the winner.</p>
 <div class="cta"><a class="btn g" href="#snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>Snap a product</a><button class="btn o" id="try">Try the demo</button></div></div>
 <div class="flow" id="demo" aria-label="Interactive demo"></div></div></section>
-
 <div class="tick"><small>Sample savings</small><div class="run" id="run"></div></div>
-
 <style>
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
 .cats button,.ex button{background:var(--soft);border-radius:26px;padding:16px;text-align:left;display:grid;gap:2px;transition:transform .25s var(--spring);align-content:end}
@@ -103,7 +98,6 @@
 .lead{font-size:18px;margin-top:14px;max-width:36em}
 </style>
 <section class="band"><div class="wrap"><h2>Works on everything</h2><p class="lead">Tap one and it jumps into the demo with its own prices.</p><div class="cats" id="cats"></div></div></section>
-
 <style>
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:44px 0 0;padding:0;list-style:none}
 .st .pic{height:270px;border-radius:28px;background:#1b1c1b;position:relative;overflow:hidden;margin-bottom:20px}
@@ -120,7 +114,6 @@
 <li><div class="pic"><div class="vf" id="s1"></div></div><h3>1. Snap it in the store.</h3><p>A photo or a screenshot is enough. No typing model names in the aisle.</p></li>
 <li><div class="pic fan" id="s2"></div><h3>2. Swipe your options.</h3><p>Four cards: cheaper, better, prettier, or worth the wait.</p></li>
 <li><div class="pic"><div class="drop"><s>129€</s><span class="big">84€</span><span class="save">Save 45€, 35%</span></div></div><h3>3. Buy the winner, keep the difference.</h3><p>The same sneakers, bought somewhere kinder to your wallet.</p></li></ol></div></section>
-
 <style>
 .more{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
 .more>div{border-radius:32px;padding:clamp(22px,3vw,38px);background:var(--soft);display:flex;flex-direction:column;gap:12px;align-items:flex-start;grid-column:span 6}
@@ -150,7 +143,6 @@
 <div class="cu"><h3>Cost per use</h3><p>Cheap and worn twice is expensive. Slide and see.</p><div class="wq" id="w2"></div></div>
 <div class="ow"><h3>Own it already?</h3><p>LESS compares your snap with photos of things you have at home.</p><div class="own" id="w3"></div></div></div>
 <p class="foot-n">Sample prices. Matching a price or refunding a difference is always the store's choice.</p></div></section>
-
 <style>
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
 .plan{border-radius:32px;padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:20px;box-shadow:inset 0 0 0 2px var(--k)}
@@ -165,7 +157,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center}footer
 <footer class="dark"><div class="wrap"><a class="logo" href="#home" aria-label="LESS, back to top"><i>L</i><i>E</i><i>S</i><i>S</i></a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#snap">Open the app</a>
 <p>Never pay the first price you see. This is a prototype: products, stores, prices and savings are sample data, and nothing can be bought here.</p></div></footer>
 </main>
-
 <style>
 #app{min-height:calc(100vh - 68px);padding-block:22px 120px}
 #app h1{font-size:clamp(34px,5vw,56px);outline:none}
@@ -215,7 +206,162 @@ dialog{border:0;padding:0;border-radius:36px;max-width:380px;width:calc(100% - 3
 <dialog id="hag" aria-label="Haggle mode"></dialog>
 <dialog id="msg" aria-label="Refund request"><div style="padding:26px 24px 6px"><h3>Refund request</h3><p id="msg-t" style="margin-top:12px"></p></div><div class="dl"><button class="btn g" id="msg-c">Copy message</button><button class="btn o" id="msg-x">Close</button></div></dialog>
 <div id="toast" aria-live="polite"></div><p class="sr" id="say" aria-live="polite" aria-atomic="true"></p>
-
-<script src="app.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* product drawings: m main, s shade, a accent. viewBox 240x180 */
+const sh=(x,w,y=158)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="8" fill="#000" opacity=".16"/>`;
+const ART={
+sneakers:(m,s,a)=>sh(120,104,154)+`<path d="M32 122C26 96 30 70 38 50c5-9 15-7 19 2 7 15 25 16 37 4l12-12c13 20 34 35 62 43 27 7 47 13 48 34z" fill="${m}"/><path d="M32 122c-3-14-3-28-1-40 14 22 60 32 185 31v9z" fill="${s}"/><path d="M168 87c27 7 47 13 48 34h-40c-4-14-5-24-8-34z" fill="${s}"/><path d="M92 58l8-24c6-8 19-4 19 7l-4 18-9-15z" fill="${a}"/><path d="M34 62c10-2 16 2 20 12l3 34c-12-3-20-7-26-15 0-12 1-22 3-31z" fill="${a}"/><path d="M78 110c8-20 22-32 44-40l12 9c-16 8-26 18-30 32z" fill="${a}"/><g stroke="${a}" stroke-width="5" stroke-linecap="round"><path d="M101 62l15-9M112 74l15-10M125 84l14-11M140 92l11-11"/></g><path d="M28 118c50 8 130 6 188-1 10 2 12 12 8 22-2 7-8 9-16 9H44c-14 0-20-12-16-30z" fill="#fff"/><path d="M27 134c60 6 140 5 199-2-2 11-6 16-18 16H44c-10 0-16-5-17-14z" fill="#c9cdcb"/>`,
+headphones:(m,s,a)=>sh(120,72)+`<path d="M58 104C50 12 190 12 182 104" fill="none" stroke="${s}" stroke-width="17"/><path d="M58 98C54 14 186 14 182 98" fill="none" stroke="${m}" stroke-width="11"/><path d="M78 52c18-26 66-26 84 0" fill="none" stroke="${a}" stroke-width="7" stroke-linecap="round"/><rect x="66" y="84" width="24" height="66" rx="12" fill="${a}"/><rect x="150" y="84" width="24" height="66" rx="12" fill="${a}"/><path d="M72 82v70c-26 4-40-10-40-35s14-39 40-35z" fill="${m}"/><path d="M168 82v70c26 4 40-10 40-35s-14-39-40-35z" fill="${m}"/><path d="M72 128v24c-22 3-36-7-39-26 10 8 24 8 39 2zM168 128v24c22 3 36-7 39-26-10 8-24 8-39 2z" fill="${s}"/><path d="M42 106c2-8 8-13 16-14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>`,
+jacket:(m,s,a)=>sh(120,70,168)+`<path d="M84 26L46 46 22 134l28 10 20-54z" fill="${s}"/><path d="M156 26l38 20 24 88-28 10-20-54z" fill="${s}"/><path d="M82 26c22 12 54 12 76 0l16 26-4 108H70L66 52z" fill="${m}"/><path d="M122 34c14 0 26-3 36-8l16 26-4 108h-48z" fill="${s}" opacity=".55"/><path d="M82 26c10-10 66-10 76 0l-12 24-26-12-26 12z" fill="${a}"/><path d="M120 38v122" stroke="${a}" stroke-width="5"/><path d="M80 112h24v24H80zM136 112h24v24h-24z" fill="none" stroke="${a}" stroke-width="4"/><path d="M70 150h100v11H70z" fill="${s}"/>`,
+chair:(m,s,a)=>sh(120,76,170)+`<path d="M78 120l-20 50M162 120l20 50M96 122l-4 40M146 122l4 40" stroke="${a}" stroke-width="9" stroke-linecap="round"/><path d="M62 30c0-20 116-20 116 0l-8 74H70z" fill="${m}"/><path d="M130 15c28 1 48 6 48 15l-8 74h-34c8-30 8-62-6-89z" fill="${s}"/><path d="M44 74c0-14 22-14 24 0l4 26h96l4-26c2-14 24-14 24 0l-8 48c-2 9-8 12-18 12H70c-10 0-16-3-18-12z" fill="${m}"/><path d="M50 112c40 10 100 10 140 0l-2 10c-2 9-8 12-18 12H70c-10 0-16-3-18-12z" fill="${s}"/>`,
+perfume:(m,s,a)=>sh(120,58,166)+`<rect x="100" y="14" width="40" height="38" rx="6" fill="${a}"/><path d="M128 14h6q6 0 6 6v32h-12z" fill="#000" opacity=".2"/><rect x="107" y="50" width="26" height="12" fill="${s}"/><rect x="66" y="60" width="108" height="104" rx="20" fill="#fff"/><path d="M74 88c30-9 62 8 92-1v55c0 9-6 14-14 14H88c-8 0-14-5-14-14z" fill="${m}"/><path d="M140 91c9 0 18-1 26-4v55c0 9-6 14-14 14h-20c8-20 10-44 8-65z" fill="${s}"/><rect x="66" y="60" width="108" height="104" rx="20" fill="none" stroke="${s}" stroke-width="4"/><rect x="94" y="102" width="52" height="28" rx="4" fill="#fff"/><path d="M104 112h32M110 120h20" stroke="#000" stroke-width="3"/>`,
+toy:(m,s,a)=>sh(120,62,168)+`<circle cx="84" cy="32" r="18" fill="${s}"/><circle cx="156" cy="32" r="18" fill="${s}"/><circle cx="84" cy="32" r="9" fill="${a}"/><circle cx="156" cy="32" r="9" fill="${a}"/><ellipse cx="68" cy="112" rx="16" ry="28" transform="rotate(28 68 112)" fill="${s}"/><ellipse cx="172" cy="112" rx="16" ry="28" transform="rotate(-28 172 112)" fill="${s}"/><ellipse cx="120" cy="122" rx="46" ry="42" fill="${m}"/><ellipse cx="120" cy="126" rx="27" ry="27" fill="${a}"/><ellipse cx="84" cy="154" rx="24" ry="17" fill="${s}"/><ellipse cx="156" cy="154" rx="24" ry="17" fill="${s}"/><ellipse cx="82" cy="155" rx="12" ry="9" fill="${a}"/><ellipse cx="158" cy="155" rx="12" ry="9" fill="${a}"/><ellipse cx="120" cy="58" rx="49" ry="42" fill="${m}"/><ellipse cx="120" cy="73" rx="21" ry="16" fill="${a}"/><circle cx="101" cy="52" r="5" fill="#000"/><circle cx="139" cy="52" r="5" fill="#000"/><path d="M112 66h16l-8 8zM120 74v5" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`,
+sofa:(m,s,a)=>sh(120,106,156)+`<path d="M40 138v16M200 138v16" stroke="${a}" stroke-width="9" stroke-linecap="round"/><path d="M36 56c0-16 10-20 22-20h124c12 0 22 4 22 20v54H36z" fill="${s}"/><path d="M42 58c0-12 8-16 18-16h57v58H42zM123 42h57c10 0 18 4 18 16v42h-75z" fill="${m}"/><path d="M44 96h73v24H44zM123 96h73v24h-73z" fill="${m}"/><path d="M44 114h152v10H44z" fill="${s}"/><path d="M14 84c0-16 30-16 30 0v32h152V84c0-16 30-16 30 0v48c0 8-4 12-12 12H26c-8 0-12-4-12-12z" fill="${m}"/><path d="M14 128h212v4c0 8-4 12-12 12H26c-8 0-12-4-12-12z" fill="${s}"/><path d="M66 60l34-8 8 34-34 8z" fill="${a}"/>`,
+skincare:(m,s,a)=>sh(120,84,160)+`<path d="M66 12h22v26H66z" fill="${a}"/><path d="M56 36h42v14H56z" fill="${a}"/><path d="M46 62q0-12 12-12h38q12 0 12 12v84q0 12-12 12H58q-12 0-12-12z" fill="${m}"/><path d="M88 50h8q12 0 12 12v84q0 12-12 12h-8z" fill="${s}"/><path d="M46 82h62v42H46z" fill="${a}"/><path d="M58 96h38M58 108h24" stroke="#fff" stroke-width="4"/><rect x="122" y="84" width="82" height="24" rx="7" fill="${a}"/><path d="M126 106h74v38q0 14-14 14h-46q-14 0-14-14z" fill="${m}"/><path d="M178 106h22v38q0 14-14 14h-8z" fill="${s}"/><path d="M138 126h36M138 138h22" stroke="${a}" stroke-width="4"/>`,
+watch:(m,s,a)=>sh(120,44,174)+`<path d="M96 4h48l6 44H90zM90 126h60l-6 46H96z" fill="${m}"/><path d="M128 4h16l6 44h-18zM132 126h18l-6 46h-16z" fill="${s}"/><circle cx="120" cy="87" r="52" fill="${s}"/><circle cx="120" cy="87" r="47" fill="${m}"/><circle cx="120" cy="87" r="38" fill="${a}"/><path d="M172 80h9v14h-9z" fill="${s}"/><path d="M120 55v7M120 112v7M88 87h7M145 87h7" stroke="#000" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M120 87V64M120 87l17 10" stroke="#000" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="87" r="5" fill="#00c853"/>`,
+bag:(m,s,a)=>sh(120,84,166)+`<path d="M82 72c0-70 76-70 76 0" fill="none" stroke="${s}" stroke-width="10"/><path d="M48 66h144l14 86c1 8-4 12-12 12H46c-8 0-13-4-12-12z" fill="${m}"/><path d="M160 66h32l14 86c1 8-4 12-12 12h-30c4-32 3-66-4-98z" fill="${s}"/><path d="M46 66h148l3 22c-30 24-124 24-154 0z" fill="${s}"/><rect x="104" y="88" width="32" height="28" rx="6" fill="${a}"/><circle cx="120" cy="100" r="5" fill="${s}"/><circle cx="82" cy="72" r="6" fill="${a}"/><circle cx="158" cy="72" r="6" fill="${a}"/>`};
+const art=(k,c,x='art')=>`<svg class="${x}" viewBox="0 0 240 180" aria-hidden="true">${ART[k](...c)}</svg>`;
+/* product: label, store price, palettes [same,better,pretty], alternatives [name, store, price, days, rating] ; wait [low, days] */
+const P={
+sneakers:{n:'White sneakers',l:'Sneakers',p:129,c:[['#fff','#d5d9d7','#111'],['#f6ecdb','#d0bd9b','#8a4b20'],['#fff','#e2d6ff','#6a3df0']],a:[['Same white sneakers','SoleHouse',84,2,4.6],['Norda Court Premium, full leather','Norda',119,3,4.9],['Cloud Low in violet','Kicksy',59,4,4.5]],w:[79,6]},
+jacket:{n:'Blue jacket',l:'Jacket',p:89,c:[['#3d63a8','#284680','#f0c65a'],['#d29452','#9c652c','#fff'],['#ffd9e5','#f3a9c2','#d92f6b']],a:[['Same blue jacket','Threadly',57,2,4.5],['Fjellur waxed cotton jacket','Fjellur',84,3,4.8],['Blush cropped jacket','Moodrobe',49,4,4.4]],w:[45,12]},
+headphones:{n:'Wireless headphones',l:'Headphones',p:249,c:[['#343438','#0f0f12','#8f8f98'],['#ece8df','#bcb5a8','#c08a3e'],['#fff','#f3c9d8','#d92f6b']],a:[['Same headphones, sealed box','Volt Hall',187,1,4.7],['Aurel Studio, longer battery','Aurel',239,2,4.9],['Halo Pop in rose','Soundbox',129,3,4.5]],w:[179,9]},
+sofa:{n:'Two-seat sofa',l:'Sofa',p:899,c:[['#5f8794','#42616c','#e0a23e'],['#efe9df','#cfc4b2','#b5834d'],['#ff9a80','#e06a4c','#ffe1a6']],a:[['Same two-seat sofa','Homestead',649,9,4.5],['Lindqvist linen sofa','Lindqvist',849,12,4.9],['Peach Cloud sofa','Roomie',499,10,4.4]],w:[599,11]},
+skincare:{n:'Serum and cream set',l:'Skincare',p:42,c:[['#fff','#d9dde0','#111'],['#f3dfbd','#caa66c','#5a3d1c'],['#fff','#ffd5e2','#d92f6b']],a:[['Same serum and cream set','Glowcery',28,2,4.7],['Derma Atelier set, refillable','Derma Atelier',39,3,4.8],['Petal Dew duo','Petal',18,3,4.4]],w:[25,4]},
+toy:{n:'Teddy bear',l:'Toy',p:54,c:[['#c78a52','#9c6534','#f3d9b8'],['#efe6d8','#cdbda2','#fff'],['#ffd1df','#ff9dbb','#fff']],a:[['Same teddy bear','Toybarn',31,2,4.7],['Handmade wool bear','Little Alder',49,4,4.9],['Bubblegum bear','Plushy',27,3,4.5]],w:[35,8]},
+watch:{n:'Steel watch',l:'Watch',p:219,c:[['#3a3a40','#141417','#e9e9ec'],['#dcb76f','#a47d35','#fff'],['#fff','#cfe0ff','#8fb0ff']],a:[['Same watch, full warranty','Tick & Co',159,2,4.6],['Meridian automatic','Meridian',209,3,4.9],['Sky dial watch','Minutely',99,4,4.4]],w:[149,10]},
+bag:{n:'Leather bag',l:'Bag',p:159,c:[['#a5633a','#74411f','#e8bb6a'],['#f1eade','#cbbfa8','#c99a45'],['#fff','#ffd5e2','#ff3d7f']],a:[['Same leather bag','Carryall',109,2,4.6],['Osteria hand-stitched bag','Osteria',149,4,4.9],['Sorbet mini bag','Moodrobe',69,3,4.5]],w:[99,7]},
+chair:{n:'Lounge chair',l:'Chair',p:349,c:[['#e9ad45','#bb801f','#7a4a22'],['#efe9df','#c9bfae','#9a6a3a'],['#fff','#ffd2c2','#e8532a']],a:[['Same lounge chair','Homestead',259,6,4.6],['Lindqvist oak lounge chair','Lindqvist',329,8,4.9],['Marshmallow chair','Roomie',189,7,4.5]],w:[229,14]},
+perfume:{n:'Eau de parfum, 50 ml',l:'Perfume',p:76,c:[['#ffd9a8','#f0b16a','#1b1b1b'],['#cfe0ff','#8fb0ec','#c9a24a'],['#ffd1e6','#ff9cc8','#d92f6b']],a:[['Same perfume, sealed','Scentral',52,2,4.8],['Maison Orla, twice the hours','Maison Orla',72,3,4.8],['Peony Mist','Petal',39,3,4.4]],w:[49,5]}};
+const KIND=['same','better','pretty','wait'],LAB=['SAME BUT CHEAPER','BETTER','PRETTIER + CHEAPER','WAIT'],BD=['Same product, lower price','Better quality, still cheaper','Similar style, much cheaper','Sale expected'];
+const pct=(a,b)=>Math.round((1-a/b)*100),off=(a,b)=>`${b-a}€, ${pct(a,b)}%`;
+const mine={n:'Your find',p:99,img:null};
+function cards(id){if(id!=='up'){const p=P[id];return[...p.a.map((a,i)=>({k:KIND[i],i,n:a[0],st:a[1],p:a[2],d:a[3],r:a[4],pid:id,sp:p.p})),{k:'wait',i:3,n:p.n,st:'Same store, on sale',p:p.w[0],d:p.w[1],pid:id,sp:p.p}]}
+const s=mine.p,z=x=>Math.max(1,Math.min(s-1,Math.round(s*x)));return[['The same one','Dealhaus',z(.66),2,4.6],['A better-made version','Norda',z(.93),3,4.9],['A prettier take on it','Moodrobe',z(.47),4,4.5]].map((a,i)=>({k:KIND[i],i,n:a[0],st:a[1],p:a[2],d:a[3],r:a[4],pid:'up',sp:s})).concat({k:'wait',i:3,n:'The same one',st:'Same store, on sale',p:z(.6),d:7,pid:'up',sp:s})}
+const FX=['','contrast(1.15) saturate(1.2)','hue-rotate(150deg) saturate(1.3)',''];
+const pic=(c,x)=>c.pid==='up'?`<img src="${mine.img}" alt="" draggable="false" style="filter:${FX[c.i]||'none'}">`:art(c.pid,P[c.pid].c[c.i%3],x);
+function chart(c){const y=v=>Math.round(46+(1-(v-c.p*.92)/(c.sp*1.04-c.p*.92))*92),v=[c.sp,c.sp*.97,c.sp,c.p,c.sp],x=[24,84,144,204,264],pt=v.map((a,i)=>x[i]+' '+y(a));
+return `<svg class="art" viewBox="0 0 350 216" role="img" aria-label="Price history: ${c.sp}€ today, ${c.p}€ last month, sale expected in ${c.d} days"><path d="M24 188h304" stroke="#c4c9c6" stroke-width="2"/><path d="M${pt.join('L')}" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M264 ${y(c.sp)}L322 ${y(c.p)}" stroke="#00c853" stroke-width="7" stroke-dasharray="2 13" stroke-linecap="round"/><circle cx="204" cy="${y(c.p)}" r="9"/><circle cx="264" cy="${y(c.sp)}" r="9"/><circle cx="322" cy="${y(c.p)}" r="13" fill="#00c853"/><g font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="17" text-anchor="middle"><text x="204" y="${y(c.p)+31}">${c.p}€</text><text x="264" y="${y(c.sp)-17}">${c.sp}€</text><g font-size="14" font-weight="600" fill="#454946"><text x="196" y="208">last month</text><text x="262" y="208">today</text><text x="324" y="208">${c.d} days</text></g></g></svg>`}
+const H='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 1.500 11 1.500 7.500 1.500 4.500 4 2.500 6.700 2.500c2.200 0 4 1.200 5.300 3.200 1.300-2 3.100-3.200 5.300-3.200 2.700 0 5.200 2 5.200 5C22.500 11 20 15 12 21z"/></svg>',X='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',U='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></svg>';
+const face=c=>`<div class="card ${c.k} ${c.pid==='up'&&c.k!=='wait'?'up':''}"><div class="field"><span class="kind">${LAB[c.i]}</span>${c.k==='wait'?chart(c):pic(c)}</div><div class="body"><span class="sticker"><span>${c.k==='wait'?'Could save':'Save'}<b>${c.sp-c.p}€</b>${pct(c.p,c.sp)}%</span></span><h3>${c.k==='wait'?`Was ${c.p}€ last month.`:esc(c.n)}</h3><div class="price"><span class="big">${c.p}€</span><s>${c.sp}€</s></div><div class="meta">${c.k==='wait'?`<b>Sale expected in ${c.d} days.</b><span>Don't buy today</span>`:`<b>${c.k==='better'?BD[1]:esc(c.st)}</b>${c.k==='better'?`<span>${esc(c.st)}</span>`:''}<span>${c.r} out of 5</span><span>${c.d} days delivery</span>`}</div></div><span class="stamp y">${H}</span><span class="stamp n">${X}</span></div>`;
+/* saved state */
+const PAST=[['chair',0],['sneakers',0],['jacket',0],['perfume',0],['toy',0]];
+const fresh=()=>({buys:PAST.map(([k,i])=>({k,i,p:P[k].a[i][2],sp:P[k].p,st:P[k].a[i][1],n:P[k].n})),al:[{k:'sofa',on:true},{k:'watch',on:true},{k:'bag',on:false}],snaps:5,pay:9,nap:[{k:'bag',i:0,n:'Leather bag',sp:159,t:Date.now()+9*36e5}],kept:0});
+let S=fresh();try{const o=JSON.parse(localStorage.getItem('less1'));if(o?.buys)S={...S,...o}}catch{}
+const keep=()=>{try{localStorage.setItem('less1',JSON.stringify(S))}catch{}},total=()=>S.buys.reduce((a,b)=>a+b.sp-b.p,0);
+let tt;const toast=s=>{const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3400)},say=s=>$('say').textContent=s;
+const buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
+function count(e,to){if(calm||document.hidden){e.textContent=to+'€';return}const t0=performance.now();const f=t=>{const z=Math.min(1,(t-t0)/850);e.textContent=Math.round(to*(1-(1-z)**4))+'€';if(z<1&&e.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* swipe stack */
+function stack(host,list,at,done){let i=at,kept=[],his=[],busy=false;
+host.innerHTML=`<div class="prog"></div><div class="stage" tabindex="0" aria-label="Swipe cards. Left arrow skips, right arrow keeps."></div><div class="keys"><button class="k-n" aria-label="Skip">${X}</button><button class="k-u" aria-label="Undo last swipe">${U}</button><button class="k-y" aria-label="Keep">${H}</button></div>`;
+const st=host.querySelector('.stage'),pr=host.querySelector('.prog');let top,nx;
+const rest=[ 'none','translateY(14px) scale(.95)','translateY(28px) scale(.9)'];
+function draw(from){st.innerHTML=list.slice(i,i+3).map(face).reverse().join('');const c=[...st.children].reverse();c.forEach((e,n)=>{e.style.transform=rest[n];if(n)e.setAttribute('aria-hidden','true')});[top,nx]=c;pr.innerHTML=list.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')+`<span>${i+1} of ${list.length}</span>`;
+if(from&&!calm)top.animate([{transform:`translate(${from*460}px,40px) rotate(${from*24}deg)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,1.2,.4,1)'});bind(top)}
+function lift(z){if(nx)nx.style.transform=`translateY(${14-14*z}px) scale(${.95+.05*z})`}
+function mark(d){const y=top.querySelector('.stamp.y'),n=top.querySelector('.stamp.n'),z=Math.min(1,Math.abs(d)/110);[[y,d>0],[n,d<0]].forEach(([e,on])=>{e.style.opacity=on?z:0;e.style.transform=`scale(${.5+.5*z})`})}
+function bind(c){c.classList.add('drag');let id=null,x0,y0,dx=0,dy=0,g=1,tr=[];
+c.onpointerdown=e=>{if(busy||e.button>0)return;id=e.pointerId;x0=e.clientX;y0=e.clientY;dx=dy=0;tr=[[e.timeStamp,x0]];const r=c.getBoundingClientRect();g=e.clientY-r.top>r.height*.6?-1:1;c.style.transition='none';if(nx)nx.style.transition='none';c.setPointerCapture(id)};
+c.onpointermove=e=>{if(e.pointerId!==id)return;dx=e.clientX-x0;dy=(e.clientY-y0)*.45;tr.push([e.timeStamp,e.clientX]);if(tr.length>6)tr.shift();c.style.transform=`translate(${dx}px,${dy}px) rotate(${g*dx*.065}deg)`;mark(dx);lift(Math.min(1,Math.abs(dx)/160))};
+const end=e=>{if(e.pointerId!==id)return;id=null;const a=tr[0],b=tr[tr.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0;
+if(e.type==='pointerup'&&(Math.abs(dx)>105||(Math.abs(v)>.55&&Math.abs(dx)>24&&v*dx>0)))go(dx>0,dx,dy,Math.abs(v),g);else{c.style.transition='transform .5s cubic-bezier(.2,1.5,.4,1)';c.style.transform='none';if(nx)nx.style.transition='transform .35s';lift(0);mark(0)}};
+c.onpointerup=c.onpointercancel=end}
+function go(y,dx=0,dy=0,v=0,g=1){if(busy||!top)return;busy=true;const s=y?1:-1,w=innerWidth/2+host.offsetWidth,ms=calm?1:Math.max(210,Math.min(430,(w-Math.abs(dx))/Math.max(v,1.7)));
+mark(s*110);buzz(y?18:8);if(nx){nx.style.transition=`transform ${ms}ms var(--spring)`;lift(1)}
+top.style.transition=`transform ${ms}ms cubic-bezier(.3,.1,.7,.6)`;top.getBoundingClientRect();top.style.transform=`translate(${s*w}px,${dy*2.2+(dx?0:-30)}px) rotate(${s*g*32}deg)`;
+setTimeout(()=>{const c=list[i];his.push(y);if(y)kept.push(c);say(`${y?'Kept':'Skipped'} ${c.n}`);i++;busy=false;if(i<list.length)draw();else done(kept,()=>{i=list.length;back()})},ms)}
+function back(){if(busy||!i)return;i--;const y=his.pop();if(y)kept.pop();draw(y?1:-1)}
+host.querySelector('.k-y').onclick=()=>go(true);host.querySelector('.k-n').onclick=()=>go(false);host.querySelector('.k-u').onclick=back;
+st.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(true)}if(e.key==='ArrowLeft'){e.preventDefault();go(false)}};
+draw()}
+const pick=(kept,list)=>{const b=[...kept].sort((a,z)=>(a.k==='wait')-(z.k==='wait')||a.p-z.p);return b.length?b:[list[0]]};
+function winner(stage,kept,list,o){const r=pick(kept,list),w=r[0],wait=w.k==='wait',sv=w.sp-w.p;
+stage.innerHTML=`<div class="win"><h2 tabindex="-1">${wait?'You could save':'You saved'}</h2><div class="big num">0€</div><span class="save">${pct(w.p,w.sp)}% less than the first price</span>
+<div class="pick"><div class="th">${pic(w,'')}</div><div><b>${esc(w.n)}</b><span>${kept.length?(wait?`Sale expected in ${w.d} days`:`${esc(w.st)}, ${w.d} days delivery`):'You skipped them all, so here is the easy win'}</span></div></div>
+<div class="acts"><button class="btn g" data-buy>${wait?`Tell me when it hits ${w.p}€`:`Buy for ${w.p}€`}</button><button class="btn o" data-sh>Share my saving</button></div></div>`;
+count(stage.querySelector('.num'),sv);say(`${wait?'You could save':'You saved'} ${sv}€, ${pct(w.p,w.sp)} percent`);buzz([20,40,30]);
+if(!calm){const e=stage.querySelector('.win');for(let n=0;n<26;n++){const b=document.createElement('span');b.className='bit';b.textContent='€';b.style.cssText=`left:${Math.random()*96}%;font-size:${14+Math.random()*24}px;--x:${Math.random()*90-45}px;--r:${Math.random()*700-350}deg;animation-duration:${1.3+Math.random()*1.5}s;animation-delay:${Math.random()*.5}s`;b.setAttribute('aria-hidden','true');b.onanimationend=()=>b.remove();e.prepend(b)}}
+stage.querySelector('h2').focus({preventScroll:true});
+stage.querySelector('[data-sh]').onclick=()=>share(w);stage.querySelector('[data-buy]').onclick=e=>o.buy(w,e.currentTarget);return r}
+function scan(host,html,then,label='Finding it cheaper...'){host.innerHTML=`<div class="prog"></div><div class="stage"><div class="card">${html}</div><div class="scan"><span class="big">${label}</span><p>Checking sample stores</p></div></div><div class="under"></div>`;say(label);const e=host.querySelector('.stage');setTimeout(()=>{if(e.isConnected)then()},calm?500:1900)}
+/* landing demo */
+let dp='sneakers';const D=$('demo');
+const first=id=>{const p=P[id];return `<div class="field">${art(id,p.c[0])}</div><div class="body"><h3>${p.n}</h3><div class="price"><span class="big">${p.p}€</span><span class="tag">Store price</span></div>`};
+function demo(id=dp){dp=id;D.innerHTML=`<div class="prog"></div><div class="stage"><div class="card start">${first(id)}<button class="btn g" id="find">Find it for LESS</button></div></div></div><div class="under"><p style="color:var(--mid);font-size:15px">Demo with sample prices</p></div>`;$('find').onclick=play;document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===id))}
+function play(){scan(D,first(dp)+'</div>',()=>{const l=cards(dp);stack(D,l,0,k=>{D.innerHTML='<div class="prog"></div><div class="stage"></div><div class="under" style="display:flex;justify-content:center;gap:12px;align-items:center"><button id="again">Restart demo</button><button id="hg-d">Haggle in store</button></div>';winner(D.querySelector('.stage'),k,l,{buy:w=>toast(w.k==='wait'?'Demo only: the app would alert you.':'Demo only: this would open '+w.st+'. Nothing was ordered.')});$('again').onclick=()=>demo();$('hg-d').onclick=()=>haggle(l[0],false)})})}
+const toDemo=()=>D.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+$('try').onclick=()=>{demo();toDemo();play()};
+$('run').innerHTML=['Anna saved 32€ on a jacket','Marek saved 118€ on headphones','Sofia saved 24€ on skincare','Tomas saved 90€ on a chair','Ella saved 50€ on a bag','Jonas saved 23€ on a toy'].map(s=>`<span>${s}</span>`).join('').repeat(4);
+const best=k=>Math.min(...P[k].a.map(a=>a[2])),tile=k=>`<button data-k="${k}">${art(k,P[k].c[0],'')}<b>${P[k].l}</b><span>${P[k].p}€ in store</span><span class="save">Up to ${off(best(k),P[k].p)}</span></button>`;
+$('cats').innerHTML=['sneakers','jacket','headphones','sofa','skincare','toy','watch','bag'].map(tile).join('');
+$('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{demo(b.dataset.k);toDemo()});
+$('s1').innerHTML=art('sneakers',P.sneakers.c[0]);$('s2').innerHTML=[0,2].map(i=>`<div>${art('sneakers',P.sneakers.c[i],'')}<span class="big">${P.sneakers.a[i][2]}€</span></div>`).join('');
+/* pro tools */
+const TG=[['Blue jacket',50,178,89,95],['Wireless headphones',20,311,249,309],['Leather bag',40,265,159,149]];
+function tags(h){h.innerHTML=TG.map((t,n)=>`<button data-n="${n}"><span><b>${t[0]}</b><small>Was ${t[2]}€, now ${t[3]}€</small></span><strong>-${t[1]}%</strong></button>`).join('');
+h.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=TG[b.dataset.n],open=b.dataset.o,d=Math.round((1-t[3]/t[4])*100),good=d>=15;b.dataset.o=open?'':1;b.className=open?'':good?'good':'bad';
+b.querySelector('b').textContent=open?t[0]:good?`Real deal: ${d}% off`:d>0?`Really ${d}% off`:`It was ${t[3]-t[4]}€ cheaper`;b.querySelector('small').textContent=open?`Was ${t[2]}€, now ${t[3]}€`:`Lowest in the last 30 days: ${t[4]}€`;if(!open)say(b.innerText)})}
+document.querySelectorAll('[data-tags]').forEach(tags);
+function haggle(c,real){const e=$('hag'),mid=Math.round((c.p+c.sp)/2),nm=c.pid==='up'?'My find':P[c.pid].n;
+const show=(q,btns,end)=>{e.innerHTML=`<div class="hz ${end?'end':''}"><div class="top2"><span>${end?'LESS':'Show this to the seller'}</span><button data-x>Close</button></div><div class="say" tabindex="-1">${q}</div><small style="font-size:14px">${end?'Demo result.':`Store price ${c.sp}€. Demo price, so don't use it for a real purchase.`}</small>${btns.map((b,n)=>`<button class="btn ${n?'o':end?'g':''}" data-b="${n}">${b[0]}</button>`).join('')}</div>`;
+e.querySelector('[data-x]').onclick=()=>e.close();e.querySelectorAll('[data-b]').forEach(b=>b.onclick=btns[b.dataset.b][1]);if(!e.open)e.showModal();e.querySelector('.say').focus()};
+const won=p=>{buzz([20,40,30]);if(real){S.buys.unshift({k:c.pid,i:0,p,sp:c.sp,st:'Haggled in store',n:nm});keep();if($('tot'))count($('tot'),total())}show(`${c.sp-p}€ off. You just asked.`,[[`Share my saving`,()=>{e.close();share({...c,p})}],[real?'Done, add it to My Savings':'Back to the demo',()=>e.close()]],1)};
+show(`"This is ${c.p}€ at ${esc(c.st)}. Can you match it?"`,[['They matched it',()=>won(c.p)],['They said no',()=>show(`"Meet me at ${mid}€ and I'll take it right now."`,[['Deal',()=>won(mid)],['Still no',()=>show(`Walk away. It's ${c.p}€ online.`,[['Back to my options',()=>e.close()]],1)]])]])}
+function hours(h,price,id){h.innerHTML=`<label for="${id}">You take home per hour, €</label><input type="number" id="${id}" inputmode="decimal" min="1" max="999" step="any" value="${S.pay}"><div class="big" aria-live="polite"></div><span>of work for ${price}€</span>`;const o=h.querySelector('.big'),d=()=>o.textContent=(Math.round(price/S.pay*10)/10)+' hours';h.querySelector('input').oninput=e=>{const v=+e.target.value;if(v>0){S.pay=v;keep();d()}else o.textContent='Enter your pay'};d()}
+function perUse(h,price,id){h.innerHTML=`<div class="big" aria-live="polite"></div><label for="${id}"></label><input type="range" id="${id}" min="1" max="200" value="60">`;const i=h.querySelector('input'),d=()=>{h.querySelector('.big').textContent=(price/i.value).toFixed(2)+'€';h.querySelector('label').textContent=`each, if you use the ${price}€ one ${i.value} time${i.value==1?'':'s'}`};i.oninput=d;d()}
+const ownIt=h=>h.innerHTML=[['Your snap',['#fff','#d5d9d7','#111']],['Yours, 2024',['#f4f4f2','#cfd2d0','#3b4a6b']],['Yours, 2025',['#fff','#dcdfdd','#0b0b0b']]].map(x=>`<div>${art('sneakers',x[1],'')}<small>${x[0]}</small></div>`).join('');
+hours($('w1'),129,'pay1');perUse($('w2'),84,'use1');ownIt($('w3'));
+$('hg-try').onclick=()=>haggle(cards('sneakers')[0],false);
+$('msg-x').onclick=()=>$('msg').close();$('msg-c').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('msg-t').textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy it'}};
+const left=t=>{const m=Math.max(0,Math.round((t-Date.now())/6e4));return m?`Unlocks in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}min`:'Unlocked. Do you still want it?'};
+const naps=()=>S.nap.length?`<h2 style="font-size:32px;margin-top:44px">Sleeping on it</h2><ul class="rows">${S.nap.map((b,n)=>row(b,left(b.t))+`<div class="r"><strong>${b.sp}€</strong></div><div class="pair2"><button data-go="${n}">Let it go, keep ${b.sp}€</button><button data-wt="${n}">Still want it</button></div></li>`).join('')}</ul>`:'';
+const bindNap=re=>{V.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const x=S.nap.splice(b.dataset.go,1)[0];S.kept+=x.sp;keep();re();toast(`${x.sp}€ stays in your pocket`)});V.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{const x=S.nap.splice(b.dataset.wt,1)[0];keep();re();toast(`${x.n} is unlocked`)})};
+/* app */
+const V=$('view'),IC={snap:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/>',savings:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',alerts:'<path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'},TAB={snap:'Snap',savings:'Savings',alerts:'Alerts',profile:'Profile'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+$('tabs').innerHTML=Object.keys(TAB).map(k=>`<a href="#${k}" data-t="${k}">${svg(k)}${TAB[k]}</a>`).join('');$('nav-a').innerHTML=Object.keys(TAB).map(k=>`<a class="l" href="#${k}" data-t="${k}">${TAB[k]}</a>`).join('');
+function row(b,extra){const im=b.k==='up'?svg('snap').replace('<svg','<svg style="padding:16px"'):art(b.k,P[b.k].c[b.i%3],'');return `<li><div class="th">${im}</div><div><b>${esc(b.n)}</b><small>${extra}</small></div>`}
+const alerts=()=>S.al.length?`<ul class="rows">${S.al.map((a,n)=>{const p=a.k==='up'?{n:'Your find',p:a.sp,w:[a.p,7]}:P[a.k];return row({k:a.k,i:0,n:p.n},`Now ${p.p}€. Alert me at ${p.w[0]}€<br><span class="save" style="font-size:13px;margin-top:4px">Save ${off(p.w[0],p.p)}</span>`)+`<button class="sw" role="switch" aria-checked="${a.on}" aria-label="Sale alert for ${esc(p.n)}" data-al="${n}"></button></li>`}).join('')}</ul>`:'<p class="lead">No alerts yet. Keep a WAIT card and it shows up here.</p>';
+const bindAl=()=>V.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const a=S.al[b.dataset.al];a.on=!a.on;b.setAttribute('aria-checked',a.on);keep()});
+const note='<p class="foot-n">Prototype with sample data. Your choices are saved only in this browser.</p>';
+const VIEW={
+snap(){V.innerHTML=`<h1 tabindex="-1">Don't buy it yet.</h1><div class="snap"><label class="dz" id="dz"><span class="cam">${svg('snap')}</span><b>Drop a photo or screenshot</b><span>or tap to choose one</span><input type="file" id="file" accept="image/*" aria-label="Choose a photo or screenshot"></label><div><h3>No photo? Tap one of these</h3><div class="ex">${['sneakers','headphones','jacket','chair','perfume','toy'].map(tile).join('')}</div></div></div><section class="lt" style="margin-top:44px"><h2 style="font-size:32px">Is that sale real?</h2><p class="lead">Tap a sample tag to see the price behind it.</p><div class="tags" id="tg" style="max-width:640px"></div></section><p class="foot-n">Your photo stays on this device. The prices you'll see are sample data, not a real search.</p>`;
+V.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>run(b.dataset.k));tags($('tg'));const z=$('dz'),load=f=>{if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{if(mine.img)URL.revokeObjectURL(mine.img);mine.img=u;mine.p=99;run('up')};im.onerror=()=>{URL.revokeObjectURL(u);toast("That file didn't open. Try a JPG or PNG.")};im.src=u};
+$('file').onchange=e=>load(e.target.files[0]);z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');load(e.dataTransfer.files[0])}},
+savings(){V.innerHTML=`<section class="hero-s"><h1 tabindex="-1">You saved</h1><span class="big" id="ts">${total()}€</span><p>this month, by not paying the first price${S.kept?`, plus ${S.kept}€ you slept on and kept`:''}</p></section>${S.buys.some(b=>b.k==='chair')?`<section class="guard"><div><h2>Price guard: 20€ to claim</h2><p>Your lounge chair dropped from 259€ to 239€, 8% less, after you bought it.</p></div><button class="btn" id="gd">Write the refund request</button></section>`:''}<div class="two"><section><h2 style="font-size:32px">Past snaps</h2>${S.buys.length?`<ul class="rows">${S.buys.map(b=>row(b,`${esc(b.st)}`)+`<div class="r"><strong>${b.p}€</strong><small><s>${b.sp}€</s></small><span class="save">Save ${off(b.p,b.sp)}</span></div></li>`).join('')}</ul>`:'<p class="lead">Nothing here yet. Snap a product and buy the winner.</p>'}</section><section><h2 style="font-size:32px">Sale alerts</h2>${alerts()}</section></div>${note}`;count($('ts'),total());bindAl();if($('gd'))$('gd').onclick=()=>{$('msg-t').textContent='Hi Homestead team,\n\nI recently bought the lounge chair from you for 259€. It is now listed at 239€. Would you refund the 20€ difference? I am happy to send the receipt.\n\nThank you!';$('msg-c').textContent='Copy message';$('msg').showModal()}},
+alerts(){V.innerHTML=`<h1 tabindex="-1">Tell me when it drops</h1><p class="lead">Switch on what you still want. Switch off what you got over.</p><div style="max-width:640px;margin-top:20px">${alerts()}${naps()}</div>${note}`;bindAl();bindNap(VIEW.alerts)},
+profile(){const b=S.buys.length?Math.max(...S.buys.map(x=>x.sp-x.p)):0;V.innerHTML=`<h1 tabindex="-1">Your LESS profile</h1><div class="stats"><div><span class="big">${total()}€</span>saved</div><div><span class="big">${S.snaps}</span>snaps</div><div><span class="big">${b}€</span>best saving</div></div><div class="plan pro" style="max-width:640px"><h3>Pro demo account</h3><p>Everything is unlocked here: haggle mode, automatic search, sale checks, price guard and alerts. The real plan would be 20€/month, after 7 free days.</p></div><p style="margin-top:24px"><button class="btn o" id="rst">Reset demo data</button></p>${note}`;$('rst').onclick=()=>{S=fresh();keep();VIEW.profile();toast('Demo data reset')}}};
+let sess=null;
+function run(id,at){S.snaps++;keep();sess=id;scrollTo(0,0);V.innerHTML='<div class="flow" id="fl"></div>';const p=id==='up'?mine:P[id];scan($('fl'),id==='up'?`<div class="field"><img src="${mine.img}" alt="Your photo"></div>`:first(id)+'</div>',()=>swipe(id))}
+function swipe(id){const l=cards(id);V.innerHTML=`<div class="bar"><button id="bk">New snap</button>${id==='up'?`<label for="sp">Store price <input id="sp" type="number" inputmode="numeric" min="5" max="99999" value="${mine.p}"></label>`:`<b>Store price ${P[id].p}€</b>`}</div><div class="flow" id="fl"></div>`;$('bk').onclick=()=>VIEW.snap();
+if($('sp'))$('sp').onchange=e=>{const v=Math.round(+e.target.value);if(v>=5&&v<1e5){mine.p=v;swipe('up')}else{e.target.value=mine.p;toast('Enter a price of 5€ or more')}};
+stack($('fl'),l,0,k=>result(id,k,l))}
+function result(id,k,l){V.innerHTML=`<div class="res"><div class="stage"></div><div><div class="tot"><span class="big" id="tot">${total()}€</span>total saved this month</div><div class="act2"><button class="btn" id="hgl">Haggle in store</button><button class="btn o" id="nap">Sleep on it, 24h</button></div><div class="worth"><div class="hr"><h3>Hours of your life</h3><div class="wq" id="r1"></div></div><div class="cu"><h3>Cost per use</h3><div class="wq" id="r2"></div></div></div><h3 id="rk"></h3><ul class="rows" id="rl"></ul><p style="margin-top:20px"><button class="btn" id="nw">Snap something else</button></p></div></div>`;
+const r=winner(V.querySelector('.stage'),k,l,{buy(w,b){if(w.k==='wait')return addAl(w,b);if(b.dataset.done)return;b.dataset.done=1;S.buys.unshift({k:w.pid,i:w.i,p:w.p,sp:w.sp,st:w.st,n:w.n});keep();count($('tot'),total());b.textContent='Added to My Savings';toast('Demo only: nothing was ordered. '+(w.sp-w.p)+'€ added to your savings.')}});
+$('hgl').onclick=()=>haggle(l[0],true);hours($('r1'),r[0].p,'pay2');perUse($('r2'),r[0].p,'use2');$('nap').onclick=e=>{const c=l[0],n=id==='up'?'Your find':P[id].n;S.nap.unshift({k:id,i:0,n,sp:c.sp,t:Date.now()+864e5});keep();e.currentTarget.textContent='Locked for 24h';e.currentTarget.disabled=true;toast('Locked until tomorrow. Find it in Alerts.')};
+const rest=r.slice(1).sort((a,b)=>a.p-b.p);$('rk').textContent=rest.length?'Also kept, biggest saving first':'That was your only pick';
+$('rl').innerHTML=rest.map((c,n)=>`<li><div class="th">${pic(c,'')}</div><div><b>${esc(c.n)}</b><small>${c.k==='wait'?`Sale expected in ${c.d} days`:esc(c.st)}</small>${c.k==='wait'?`<br><button data-w="${n}" style="font-weight:700;text-decoration:underline;min-height:44px">Set sale alert</button>`:''}</div><div class="r"><strong>${c.p}€</strong><small><s>${c.sp}€</s></small><span class="save">Save ${off(c.p,c.sp)}</span></div></li>`).join('');
+V.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>addAl(rest[b.dataset.w],b));$('nw').onclick=()=>{scrollTo(0,0);VIEW.snap()}}
+function addAl(w,b){if(!S.al.some(a=>a.k===w.pid&&a.k!=='up'))S.al.unshift({k:w.pid,on:true,p:w.p,sp:w.sp});else S.al.find(a=>a.k===w.pid).on=true;keep();b.textContent='Alert is on';b.disabled=true;toast(`Demo alert set for ${w.p}€`)}
+/* share */
+let sc=null,dl=null;
+function share(w){sc=w;const v=w.sp-w.p;$('shc').innerHTML=`<p>I didn't pay ${w.sp}€.</p><span class="big">${v}€</span><p>saved on ${esc(w.pid==='up'?'my find':P[w.pid].n.toLowerCase())}, ${pct(w.p,w.sp)}% off</p><span class="logo"><i>L</i><i>E</i><i>S</i><i>S</i></span><p style="font-size:15px;font-weight:500">Never pay the first price you see.</p>`;$('sh-c').textContent='Copy caption';$('share').showModal()}
+$('sh-x').onclick=()=>$('share').close();$('share').onclick=e=>{if(e.target===$('share'))$('share').close()};
+$('sh-c').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`Store price ${sc.sp}€. I got it for ${sc.p}€. Saved ${sc.sp-sc.p}€ with LESS. Never pay the first price you see.`);b.textContent='Copied'}catch{b.textContent="Copying is blocked here"}};
+$('sh-i').onclick=async()=>{try{await document.fonts.ready;const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),f=(s,w,col,t,x,y)=>{g.font=`${w} ${s}px Archivo,"Arial Black",Arial,sans-serif`;g.fillStyle=col;g.fillText(t,x,y)};g.fillStyle='#000';g.fillRect(0,0,1080,1920);f(74,700,'#fff',"I didn't pay",80,420);f(210,900,'#fff',sc.sp+'€',72,630);const wd=g.measureText(sc.sp+'€').width;g.fillStyle='#00c853';g.fillRect(60,546,wd+24,22);f(74,700,'#fff','I saved',80,940);let z=460;do{g.font=`900 ${z}px Archivo,"Arial Black",Arial,sans-serif`;z-=10}while(g.measureText(sc.sp-sc.p+'€').width>930);f(z,900,'#00c853',sc.sp-sc.p+'€',64,1320);f(74,700,'#fff',pct(sc.p,sc.sp)+'% less than the store',80,1450);f(140,900,'#fff','LESS',74,1730);f(46,500,'#fff','Never pay the first price you see.',80,1810);
+const b=await new Promise(r=>c.toBlob(r,'image/png'));await dl.save({filename:'less-saving.png',data:b})}catch(e){if(e?.code!=='declined')toast('The image was not saved')}};
+dl={save({filename,data}){const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4)}};$('sh-i').hidden=false;
+/* routing */
+function route(){const h=location.hash.slice(1),a=h in VIEW;$('landing').hidden=a;$('app').hidden=!a;$('tabs').hidden=!a;$('nav-l').hidden=a;$('nav-a').hidden=!a;
+document.querySelectorAll('[data-t]').forEach(e=>e.dataset.t===h?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+if(a){VIEW[h]();scrollTo(0,0)}else if(h&&h!=='home'&&$(h))$(h).scrollIntoView();else if(h)scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#snap"]');if(a&&location.hash==='#snap'){e.preventDefault();VIEW.snap();scrollTo(0,0)}});
+demo();route();
+}
+</script>
 </body>
 </html>
