@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LESS: never pay the first price</title>
+<meta name="description" content="See something you want? Don't buy it yet. Snap it, swipe cheaper, better and prettier options, and buy the winner. Try the clickable demo.">
+<meta property="og:title" content="LESS: never pay the first price">
+<meta property="og:description" content="Snap it. Swipe cheaper, better, prettier options. Buy the winner.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--w)}.top .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:inline-flex;align-items:baseline;text-decoration:none;font-size:34px;margin-right:auto;letter-spacing:-.05em}
+.logo i{font-style:normal}.logo i:nth-child(2){font-size:.82em}.logo i:nth-child(3){font-size:.65em}.logo i:nth-child(4){font-size:.49em;background:var(--g);color:var(--k);border-radius:.3em;padding:.06em .3em .1em;margin-left:.16em}
+.top a.l{font-weight:700;text-decoration:none;padding:10px 0}.top a.l[aria-current]{box-shadow:inset 0 -4px var(--g)}
+.top .btn{min-height:44px;padding:8px 20px;font-size:15px}
+@media(max-width:720px){.top a.l{display:none}}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="#home" aria-label="LESS, home"><i>L</i><i>E</i><i>S</i><i>S</i></a>
+<nav id="nav-l" style="display:contents"><a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="btn" href="#snap">Snap a product</a></nav>
+<nav id="nav-a" style="display:contents" aria-label="App" hidden></nav></div></header>
+
+<style>
+/* flow: shared by hero demo and app */
+.flow{width:100%;max-width:400px;margin-inline:auto;position:relative}
+.stage{position:relative;height:500px;touch-action:pan-y}
+.card{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:var(--w);box-shadow:inset 0 0 0 2px var(--k),0 18px 40px -18px #0006;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;will-change:transform}
+.card.drag{cursor:grab}.card.drag:active{cursor:grabbing}
+.field{position:relative;flex:1;min-height:0;background:var(--soft);margin:2px;border-radius:30px 30px 0 0;overflow:hidden}
+.field .art{position:absolute;inset:52px 14px 8px;width:calc(100% - 28px);height:calc(100% - 60px)}
+.field img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wait .field .art{inset:38px 14px 48px;height:calc(100% - 86px)}
+.better .field{background:var(--k);color:var(--w)}.pretty .field{background:var(--g)}
+.kind{position:absolute;z-index:2;left:18px;top:17px;right:18px;font-weight:900;font-stretch:112%;font-size:21px;line-height:1;letter-spacing:-.02em}
+.up .kind{right:auto;background:var(--w);color:var(--k);padding:8px 12px;border-radius:999px;left:12px;top:12px;font-size:17px}
+.body{padding:14px 20px 18px;position:relative}
+.sticker~h3{padding-right:92px}.body h3{font-size:18px;font-weight:700;font-stretch:100%;letter-spacing:-.01em}
+.price{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}.price .big{font-size:62px}.price s{font-size:20px;color:var(--mid);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;color:var(--mid)}.meta b{color:var(--k)}
+.sticker{position:absolute;z-index:3;right:14px;top:-46px;width:96px;height:96px;border-radius:50%;background:var(--g);color:var(--k);display:grid;place-content:center;text-align:center;font-weight:900;line-height:1.02;transform:rotate(9deg);box-shadow:0 0 0 4px var(--w);font-size:14px}
+.sticker b{font-size:25px;font-stretch:108%;letter-spacing:-.04em;display:block}
+.stamp{position:absolute;z-index:5;top:34%;left:50%;width:116px;height:116px;margin:-58px;border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none}
+.stamp svg{width:58px}.stamp.y{background:var(--g)}.stamp.n{background:var(--w);box-shadow:inset 0 0 0 5px var(--k)}
+.keys{display:flex;justify-content:center;align-items:center;gap:20px;height:104px;padding-top:18px}
+.keys button{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;transition:transform .18s var(--spring);box-shadow:inset 0 0 0 3px var(--k)}
+.keys button:active{transform:scale(.86)}.keys svg{width:34px}.keys .k-y{background:var(--g);box-shadow:none}
+.keys .k-u{width:48px;height:48px;box-shadow:inset 0 0 0 2px var(--line)}.keys .k-u svg{width:22px}
+.prog{display:flex;align-items:center;gap:6px;height:30px;margin-bottom:10px;font-weight:700;font-size:15px}
+.prog i{flex:1;height:6px;border-radius:6px;background:var(--line)}.prog i.on{background:var(--k)}.prog span{margin-left:8px;white-space:nowrap}
+.start .body{padding-bottom:20px}.start .btn{width:100%;margin-top:10px}
+.tag{background:var(--k);color:var(--w);font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;align-self:center}
+.scan{position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:32px;background:#000a;color:var(--w);display:grid;place-content:center;text-align:center;gap:6px}
+.scan::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#00c85300,#00c85366);border-bottom:4px solid var(--g);animation:sc 1s ease-in-out infinite alternate}
+@keyframes sc{from{transform:translateY(-60%)}to{transform:translateY(200%)}}
+.scan .big{font-size:36px}.scan p{font-size:16px}
+.win{position:absolute;inset:0;border-radius:32px;background:var(--k);color:var(--w);padding:26px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;animation:pop .5s var(--spring)}
+@keyframes pop{from{transform:scale(.86)}}
+.win h2{font-size:26px;outline:none}.win .num{font-size:clamp(88px,27vw,116px);color:var(--g);line-height:.95;margin-block:4px 2px}
+.win .pick{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;text-align:left;margin-block:auto;width:100%}
+.win .pick .th{height:88px;background:var(--w);border-radius:20px;overflow:hidden}.win .pick b{font-size:18px;line-height:1.2;display:block}.win .pick span{color:#c9cecb;font-size:15px}
+.th svg,.th img{width:100%;height:100%;object-fit:cover;display:block}
+.win .acts{display:grid;gap:10px;width:100%}
+.bit{position:absolute;top:-24px;font-weight:900;color:var(--g);pointer-events:none;animation:fall linear both}
+.win>:not(.bit){position:relative;z-index:1}
+@keyframes fall{to{transform:translate(var(--x),620px) rotate(var(--r));opacity:.9}}
+.under{display:grid;place-items:center;height:104px}.under button{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:0 14px}
+</style>
+
+<main id="landing">
+<style>
+.hero{padding-top:clamp(18px,3vw,44px);padding-bottom:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.hero .sub{font-size:clamp(17px,1.7vw,21px);line-height:1.4;margin:22px 0 28px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .sub{margin:14px 0 18px}.cta .btn{flex:1 0 auto;padding-inline:12px;font-size:16px;gap:7px}.hero .stage{height:436px}}
+.tick{background:var(--g);display:flex;align-items:center;overflow:hidden;font-weight:800;font-size:clamp(18px,2.2vw,26px);height:72px}
+.tick>small{flex:none;background:var(--k);color:var(--w);font-size:14px;font-weight:700;padding:0 18px;height:100%;display:grid;place-items:center;z-index:1}
+.run{display:flex;width:max-content;animation:run 38s linear infinite}.tick:hover .run{animation-play-state:paused}.run{flex:none}.run span{flex:none;white-space:nowrap;padding-left:44px}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<section class="hero" id="home"><div class="wrap"><div><h1>Never pay the first price.</h1>
+<p class="sub">See something you want? Don't buy it. Snap it. Swipe cheaper, better, prettier options. Buy the winner.</p>
+<div class="cta"><a class="btn g" href="#snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>Snap a product</a><button class="btn o" id="try">Try the demo</button></div></div>
+<div class="flow" id="demo" aria-label="Interactive demo"></div></div></section>
+
+<div class="tick"><small>Sample savings</small><div class="run" id="run"></div></div>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.cats button,.ex button{background:var(--soft);border-radius:26px;padding:16px;text-align:left;display:grid;gap:2px;transition:transform .25s var(--spring);align-content:end}
+.cats button:hover,.ex button:hover{transform:rotate(-1.5deg) scale(1.02)}
+.cats [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--k)}
+.cats svg,.ex svg{width:100%;height:auto;display:block}.cats b,.ex b{font-size:18px}
+.cats .save,.ex .save{justify-self:start;margin-top:6px}
+@media(max-width:820px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.lead{font-size:18px;margin-top:14px;max-width:36em}
+</style>
+<section class="band"><div class="wrap"><h2>Works on everything</h2><p class="lead">Tap one and it jumps into the demo with its own prices.</p><div class="cats" id="cats"></div></div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:44px 0 0;padding:0;list-style:none}
+.st .pic{height:270px;border-radius:28px;background:#1b1c1b;position:relative;overflow:hidden;margin-bottom:20px}
+.st h3{font-size:26px;margin-bottom:8px}.st p{color:#d0d5d2}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}}
+.vf{position:absolute;inset:34px 30px;display:grid;place-items:center}.vf svg.art{width:88%}
+.vf::before{content:"";position:absolute;inset:0;--b:linear-gradient(var(--g),var(--g));background:var(--b) 0 0/44px 6px,var(--b) 0 0/6px 44px,var(--b) 100% 0/44px 6px,var(--b) 100% 0/6px 44px,var(--b) 0 100%/44px 6px,var(--b) 0 100%/6px 44px,var(--b) 100% 100%/44px 6px,var(--b) 100% 100%/6px 44px;background-repeat:no-repeat}
+.fan div{position:absolute;left:50%;top:44px;width:142px;height:190px;margin-left:-71px;border-radius:20px;background:var(--w);color:var(--k);overflow:hidden;transform-origin:50% 130%}
+.fan div:nth-child(1){transform:rotate(-17deg)}.fan div:nth-child(2){transform:rotate(17deg)}
+.fan svg{width:100%;height:112px;background:var(--soft);display:block}.fan div:nth-child(2) svg{background:var(--g)}.fan .big{font-size:36px;display:block;padding:14px 14px 0}
+.drop{display:grid;place-content:center;justify-items:center;height:100%}.drop s{font-size:44px;font-weight:900;color:#a5aba8;text-decoration-color:var(--g);text-decoration-thickness:6px}.drop .big{font-size:104px;color:var(--g)}
+</style>
+<section class="band dark" id="how"><div class="wrap"><h2>Three moves. Less money gone.</h2><ol class="st">
+<li><div class="pic"><div class="vf" id="s1"></div></div><h3>1. Snap it in the store.</h3><p>A photo or a screenshot is enough. No typing model names in the aisle.</p></li>
+<li><div class="pic fan" id="s2"></div><h3>2. Swipe your options.</h3><p>Four cards: cheaper, better, prettier, or worth the wait.</p></li>
+<li><div class="pic"><div class="drop"><s>129€</s><span class="big">84€</span><span class="save">Save 45€, 35%</span></div></div><h3>3. Buy the winner, keep the difference.</h3><p>The same sneakers, bought somewhere kinder to your wallet.</p></li></ol></div></section>
+
+<style>
+.more{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
+.more>div{border-radius:32px;padding:clamp(22px,3vw,38px);background:var(--soft);display:flex;flex-direction:column;gap:12px;align-items:flex-start;grid-column:span 6}
+.more .hg{background:var(--g);grid-column:span 7}.more .tg{background:var(--k);color:var(--w);grid-column:span 5}
+.more h3{font-size:26px}.more p{font-size:17px;max-width:32em}
+.say{font-weight:900;font-stretch:114%;letter-spacing:-.035em;line-height:1.02;font-size:clamp(32px,4.4vw,56px);margin:6px 0 auto;padding-bottom:18px;text-wrap:balance}
+.more .hr,.more .cu,.more .ow{grid-column:span 4}.more .hr{background:var(--g)}.more .cu{background:var(--k);color:var(--w)}
+.wq{display:grid;gap:8px;width:100%;margin-top:auto;padding-top:12px}.wq label{font-weight:700}.wq input[type=number]{width:110px;font:800 18px Archivo,sans-serif;min-height:46px;border:2px solid var(--k);border-radius:12px;padding:8px 12px;background:#fff;color:#000}
+.wq input[type=range]{width:100%;height:44px;accent-color:var(--g);margin:0}.wq .big{font-size:clamp(44px,4.6vw,62px)}.cu .big{color:var(--g)}
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:auto;padding-top:14px}.own div{background:var(--w);border-radius:18px;overflow:hidden}.own div:last-child{box-shadow:inset 0 0 0 3px var(--g)}.own svg{width:100%;height:auto;display:block}.own small{display:block;text-align:center;font-size:13px;font-weight:700;padding-bottom:8px}
+.worth{display:grid;gap:12px;margin-bottom:26px}.worth>div{border-radius:26px;padding:20px;background:var(--soft)}.worth .hr{background:var(--g)}.worth .cu{background:var(--k);color:var(--w)}
+.more .fig{font-size:clamp(56px,8vw,96px);margin-top:auto;padding-top:14px}.more .fig s{font-size:.42em;color:var(--mid);letter-spacing:-.02em;margin-right:12px}
+.tags{display:grid;gap:10px;width:100%;margin-top:auto;padding-top:10px}
+.tags button{background:var(--w);color:var(--k);border-radius:14px 40px 40px 14px;min-height:76px;padding:10px 34px 10px 18px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;position:relative;transition:transform .25s var(--spring),background .2s}
+.tags button::after{content:"";position:absolute;right:13px;top:50%;width:13px;height:13px;margin-top:-7px;border-radius:50%;background:var(--k)}
+.tags button:active{transform:scale(.97)}.tags b{display:block;line-height:1.2}.tags small{font-size:14px;color:var(--mid)}.tags strong{font-size:30px;font-weight:900;font-stretch:112%;letter-spacing:-.04em}
+.tags .good{background:var(--g)}.tags .good small{color:var(--k)}.tags .bad strong{text-decoration:line-through;text-decoration-thickness:4px}
+.lt .tags button{box-shadow:inset 0 0 0 2px var(--k)}
+@media(max-width:820px){.more{gap:12px}.more>div,.more .hg,.more .tg,.more .hr,.more .cu,.more .ow{grid-column:1/-1}}
+</style>
+<section class="band" id="extras" style="padding-bottom:0"><div class="wrap"><h2>Finding it cheaper is only the start</h2><p class="lead">Seven Pro tools for the moments before and after you pay.</p><div class="more">
+<div class="hg"><h3>Haggle mode</h3><p>Turn your phone to the seller. LESS gives you the proof, the line and a counter-offer.</p><div class="say">"This is 84€ at SoleHouse. Can you match it?"</div><button class="btn" id="hg-try">Try haggle mode</button></div>
+<div class="tg"><h3>Real sale check</h3><p>Tap a tag to see if the discount is real.</p><div class="tags" data-tags></div></div>
+<div><h3>Sleep on it</h3><p>Lock the buy for 24 hours. Still want it tomorrow? Go. If not, you kept the whole price.</p><div class="big fig">24h</div></div>
+<div><h3>Price guard</h3><p>You bought it and it got cheaper? LESS spots the drop and writes the refund request.</p><div class="big fig"><s>259€</s>239€</div><span class="save">Ask for 20€ back, 8%</span></div>
+<div class="hr"><h3>Hours of your life</h3><p>Forget euros for a second. How long do you work for it?</p><div class="wq" id="w1"></div></div>
+<div class="cu"><h3>Cost per use</h3><p>Cheap and worn twice is expensive. Slide and see.</p><div class="wq" id="w2"></div></div>
+<div class="ow"><h3>Own it already?</h3><p>LESS compares your snap with photos of things you have at home.</p><div class="own" id="w3"></div></div></div>
+<p class="foot-n">Sample prices. Matching a price or refunding a difference is always the store's choice.</p></div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.plan{border-radius:32px;padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:20px;box-shadow:inset 0 0 0 2px var(--k)}
+.plan.pro{background:var(--g);box-shadow:none}.plan .big{font-size:clamp(60px,8vw,104px)}.plan .big small{font-size:18px;font-weight:700;font-stretch:100%;letter-spacing:0;margin-left:8px}
+.plan ul{margin:0 0 auto;padding:0;list-style:none;font-size:18px}.plan li{padding:11px 0;border-top:1px solid #0003}.plan .btn{align-self:start}
+@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center}footer{padding-block:44px}footer p{flex-basis:100%;color:#c9cecb;font-size:15px}footer a:not(.logo){min-height:44px;display:inline-grid;align-items:center}
+</style>
+<section class="band" id="pricing"><div class="wrap"><h2>Costs less than one bad buy</h2><div class="plans">
+<div class="plan"><h3>Free trial</h3><div class="big">7 days</div><p style="font-size:19px;font-weight:800;line-height:1.35">0€ today. Then 20€ a month unless you cancel.</p><ul><li>Everything in Pro</li><li>20 automatic searches to try it for real</li><li>A reminder 2 days before it ends</li><li>Cancel at least a day before and pay nothing</li></ul><a class="btn" href="#snap">Try the demo</a></div>
+<div class="plan pro"><h3>Pro</h3><div class="big">20€<small>/month</small></div><p style="font-size:19px;font-weight:800;line-height:1.35">One good find can cover the whole month.</p><ul><li>LESS searches for you: 200 automatic searches a month</li><li>Haggle mode with counter-offers</li><li>Real sale check on any tag</li><li>Sleep on it, the 24-hour lock</li><li>Price guard after you buy</li><li>Hours of your life and cost per use</li><li>Own it already? The look-alike check</li><li>Sale alerts: "tell me when it drops"</li><li>Price history on every product</li></ul><a class="btn" href="#snap">Open the demo</a></div></div></div></section>
+<footer class="dark"><div class="wrap"><a class="logo" href="#home" aria-label="LESS, back to top"><i>L</i><i>E</i><i>S</i><i>S</i></a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#snap">Open the app</a>
+<p>Never pay the first price you see. This is a prototype: products, stores, prices and savings are sample data, and nothing can be bought here.</p></div></footer>
+</main>
+
+<style>
+#app{min-height:calc(100vh - 68px);padding-block:22px 120px}
+#app h1{font-size:clamp(34px,5vw,56px);outline:none}
+.snap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:22px}
+@media(max-width:820px){.snap{grid-template-columns:minmax(0,1fr)}}
+.dz{display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;min-height:min(420px,56vh);border-radius:36px;background:var(--g);cursor:pointer;padding:24px;transition:transform .25s var(--spring);position:relative}
+.dz.over{transform:scale(1.03)}.dz .cam{width:104px;height:104px;border-radius:50%;background:var(--k);color:var(--w);display:grid;place-items:center}.dz .cam svg{width:50px}
+.dz b{font-size:clamp(24px,3vw,32px);font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:1.05}
+.dz input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:16px}.dz:focus-within{outline:3px solid var(--k);outline-offset:4px}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}@media(max-width:480px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex button{padding:12px 14px 14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:400px;margin:0 auto 12px;min-height:44px}
+.bar button{font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.bar label{font-weight:700;display:flex;gap:8px;align-items:center}.bar input{width:92px;font:800 17px Archivo,sans-serif;border:2px solid var(--k);border-radius:12px;padding:9px 10px;min-height:44px;background:#fff;color:#000}
+.res{max-width:880px;margin:auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}.res .stage{height:520px}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,400px);justify-content:center}}
+.tot{background:var(--soft);border-radius:24px;padding:18px 20px;margin-bottom:22px}.tot .big{font-size:46px;display:block}
+.rows{list-style:none;margin:12px 0 0;padding:0}.rows li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rows .th{height:62px;border-radius:16px;background:var(--soft);overflow:hidden}.rows b{display:block;line-height:1.2}.rows small{font-size:14px;color:var(--mid)}
+.rows .r{text-align:right;display:grid;gap:3px;justify-items:end}.rows .r strong{font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.hero-s{background:var(--k);color:var(--w);border-radius:36px;padding:clamp(24px,4vw,48px);margin-bottom:36px}.hero-s h1{font-size:clamp(28px,4vw,44px)!important}.hero-s .big{font-size:clamp(100px,22vw,230px);color:var(--g);display:block;margin-left:-.03em}.hero-s p{font-size:17px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.sw{width:58px;height:44px;position:relative}.sw::before{content:"";position:absolute;inset:6px 0;border-radius:99px;background:#a9afac;transition:background .2s}.sw::after{content:"";position:absolute;top:10px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s var(--spring)}
+.sw[aria-checked=true]::before{background:var(--g)}.sw[aria-checked=true]::after{transform:translateX(26px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 30px}.stats div{background:var(--soft);border-radius:24px;padding:18px}.stats .big{font-size:clamp(30px,6vw,60px);display:block}
+.tabs{display:none}@media(max-width:720px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;background:#fff;border-top:2px solid #000;z-index:20;padding-bottom:env(safe-area-inset-bottom,0)}.tabs a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:13px;font-weight:700;text-decoration:none}.tabs svg{width:26px;height:26px}.tabs [aria-current] svg{background:var(--g);border-radius:9px;box-shadow:0 0 0 5px var(--g)}}
+dialog{border:0;padding:0;border-radius:36px;max-width:380px;width:calc(100% - 32px);background:#fff;color:#000;max-height:calc(100% - 24px)}dialog::backdrop{background:#000b}
+.sh{background:#000;color:#fff;padding:30px 26px 28px;display:grid;gap:4px}.sh .big{font-size:110px;color:var(--g)}.sh .logo{margin:24px 0 0}.sh p{font-size:19px;font-weight:700}
+.dl{display:grid;gap:10px;padding:18px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,160px);background:#000;color:#fff;border-radius:20px;padding:14px 20px;font-weight:700;z-index:40;width:max-content;max-width:calc(100% - 32px);visibility:hidden;transition:transform .35s var(--spring),visibility .35s;box-shadow:0 0 0 2px var(--g)}#toast.on{visibility:visible;transform:translate(-50%,0)}
+@media(max-width:720px){#app{padding-top:8px}#app .flow .stage{height:clamp(370px,calc(100dvh - 352px),500px)}}
+.foot-n{font-size:14px;color:var(--mid);margin-top:26px}
+</style>
+<main id="app" hidden><div class="wrap" id="view"></div></main>
+<nav class="tabs" id="tabs" aria-label="App" hidden></nav>
+<dialog id="share" aria-label="Share my saving"><div class="sh" id="shc"></div><div class="dl"><button class="btn g" id="sh-i" hidden>Save image</button><button class="btn" id="sh-c">Copy caption</button><button class="btn o" id="sh-x">Close</button></div></dialog>
+<style>
+#hag{max-width:560px;border-radius:40px;background:var(--g)}
+.hz{padding:26px clamp(20px,5vw,40px) 28px;display:flex;flex-direction:column;gap:14px;min-height:min(680px,calc(100dvh - 40px));align-items:flex-start}
+.hz .say{font-size:clamp(42px,11vw,68px);margin:auto 0;outline:none}.hz .btn{width:100%}.hz .o{box-shadow:inset 0 0 0 2px var(--k)}.hz .top2{display:flex;justify-content:space-between;width:100%;align-items:center;font-weight:700}.hz .top2 button{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.hz.end{background:var(--k);color:var(--w)}.hz.end .say{color:var(--g)}.hz.end .o{box-shadow:inset 0 0 0 2px var(--w)}
+.act2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}.act2 .btn{padding-inline:12px}
+.guard{background:var(--g);border-radius:32px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:36px}.guard h2{font-size:26px}
+.pair2{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:2/-1}.pair2 button{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#msg p{white-space:pre-line}
+</style>
+<dialog id="hag" aria-label="Haggle mode"></dialog>
+<dialog id="msg" aria-label="Refund request"><div style="padding:26px 24px 6px"><h3>Refund request</h3><p id="msg-t" style="margin-top:12px"></p></div><div class="dl"><button class="btn g" id="msg-c">Copy message</button><button class="btn o" id="msg-x">Close</button></div></dialog>
+<div id="toast" aria-live="polite"></div><p class="sr" id="say" aria-live="polite" aria-atomic="true"></p>
+
+<script src="app.js"></script>
+</body>
+</html>
